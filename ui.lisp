@@ -132,16 +132,17 @@
                                                     (* (vy offset) sin))
                                                  (+ (* (vx offset) sin)
                                                     (* (vy offset) cos))))))
-                    (draw-array-texture (v+ position rotated-offset)
-                                        size
-                                        :texture-index (char->font-index char)
-                                        :array-texture font
-                                        :color (vec4 1.0 1.0 1.0 1.0)
-                                        :rotation rotation
-                                        :layer layer
-                                        :depth depth
-                                        :shader-program shader-program
-                                        :anchor anchor)
+                    (when-let ((texture-index (char->font-index char)))
+		      (draw-array-texture (v+ position rotated-offset)
+					  size
+					  :texture-index texture-index
+					  :array-texture font
+					  :color (vec4 1.0 1.0 1.0 1.0)
+					  :rotation rotation
+					  :layer layer
+					  :depth depth
+					  :shader-program shader-program
+					  :anchor anchor))
                     (incf column)))))))
 
 (-> ui-draw-text (string vec2 &key

@@ -201,8 +201,11 @@
 			(setf (gethash sound (speaker-sound-voice))
 			      voice)
 			voice))))
-       (sound-play voice
-		   :position (transform-position)))))
+       (unless (org.shirakumo.fraf.harmony:active-p voice)
+	 (sound-play voice
+		     :volume (speaker-volume)
+		     :position (transform-position)
+		     :velocity (vec2))))))
   (:speaker-stop (sound)
 		 (unless (slither/networking:serverp)
 		   (when-let ((voice (gethash sound (speaker-sound-voice))))

@@ -18,7 +18,9 @@
 	   #:sound-make-music-voice
 	   #:voice-stop
 	   #:voice-location
-	   #:voice-volume))
+	   #:voice-volume
+	   #:music-volume
+	   #:effect-volume))
 
 (in-package #:slither/audio)
 
@@ -88,6 +90,20 @@
     (setf *initialized* t)
     (setf *run-on-init* nil)))
 
+(defun music-volume ()
+  (mixed:volume :music))
+
+(defun (setf music-volume) (new-value)
+  (setf (mixed:volume :music)
+	new-value))
+
+(defun effect-volume ()
+  (mixed:volume :effect))
+
+(defun (setf effect-volume) (new-value)
+  (setf (mixed:volume :effect)
+	new-value))
+
 (defvar *listener-position* (vec2 0))
 
 (defun listener-position ()
@@ -136,9 +152,9 @@
 			 :mixer :music
 			 :volume volume))
 
-(defmethod sound-play ((sound sound) &key (position (vec2))
-				       (velocity (vec2))
-				       (volume 1.0))
+(defmethod sound-play ((sound sound) &key position
+				       velocity
+				       volume)
   (let ((voice (sound-make-voice sound
 				 :volume volume
 				 :on-end :free)))
@@ -153,8 +169,8 @@
   (harmony:play sound
                 :reset t
 		:volume volume
-                :location (varr (position->location position))
-                :velocity (varr velocity))
+                :location (and position (varr (position->location position)))
+                :velocity (and velocity (varr velocity)))
   sound)
 
 (defun voice-stop (voice)

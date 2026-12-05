@@ -254,9 +254,10 @@
                          (/ 2 slither/window:*window-height*))))))
 
 (defun world-space->ui (position)
-  (m* (minv *ui-view-matrix*)
-      (v* (screen-space-position position)
-          (vec2 1.0 1.0))))
+  (or (ignore-errors (m* (minv *ui-view-matrix*)
+			 (v* (screen-space-position position)
+			     (vec2 1.0 1.0))))
+      (vec2)))
 
 (define-shader-program ui-texture-shader-program
   :vertex-shader texture-vertex-shader
